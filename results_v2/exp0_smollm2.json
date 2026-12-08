@@ -1,0 +1,4048 @@
+{
+ "model": "HuggingFaceTB/SmolLM2-135M",
+ "accounting": {
+  "total_unique": 134515008,
+  "linear_weights": 106168320,
+  "linear_biases": 0,
+  "token_embedding": 28311552,
+  "position_embedding": 0,
+  "lm_head_tied_to_embedding": true,
+  "other (norms etc.)": 35136
+ },
+ "shapes": {
+  "q_proj": [
+   576,
+   576
+  ],
+  "k_proj": [
+   192,
+   576
+  ],
+  "v_proj": [
+   192,
+   576
+  ],
+  "o_proj": [
+   576,
+   576
+  ],
+  "gate_proj": [
+   1536,
+   576
+  ],
+  "up_proj": [
+   1536,
+   576
+  ],
+  "down_proj": [
+   576,
+   1536
+  ]
+ },
+ "baseline_ppl": 17.463191907290305,
+ "baseline_ppl_ci95": [
+  16.87881160738246,
+  18.061419027735806
+ ],
+ "test_windows": 297,
+ "seqlen": 1024,
+ "test_tokens": 304986,
+ "eval_seconds": 171.26981925964355,
+ "gate1_all_monotone": true,
+ "gate1_max_fullbond_err": 5.9920057782329556e-15,
+ "gate2_max_fullrank_svd_err": 5.483691946585537e-15,
+ "gate3_fullbond_ppl": 17.463191907290305,
+ "gate4_factored_vs_dense_maxabs": 9.325873406851315e-14,
+ "per_matrix": [
+  {
+   "layer": 0,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.738521644964432e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.99343448800049e-15
+  },
+  {
+   "layer": 0,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.913358340326417e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 5.483691946585537e-15
+  },
+  {
+   "layer": 0,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.0129833481579555e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0974638943602217e-15
+  },
+  {
+   "layer": 0,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.392421564048955e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.256944960916711e-15
+  },
+  {
+   "layer": 0,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.768227398892226e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.563909044854442e-15
+  },
+  {
+   "layer": 0,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.6884414468206566e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.530128365515236e-15
+  },
+  {
+   "layer": 0,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.713452975349532e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.67162422450401e-15
+  },
+  {
+   "layer": 1,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.338436520657195e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.5953986848276586e-15
+  },
+  {
+   "layer": 1,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.987813710970814e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.128899807313392e-15
+  },
+  {
+   "layer": 1,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.905775076703781e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.9977862258933724e-15
+  },
+  {
+   "layer": 1,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.05800994191707e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.630735339411354e-15
+  },
+  {
+   "layer": 1,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.284880446926495e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.462864316562581e-15
+  },
+  {
+   "layer": 1,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.929404576372245e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.486281769175974e-15
+  },
+  {
+   "layer": 1,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.384346613339577e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.5183404754314965e-15
+  },
+  {
+   "layer": 2,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.507336862992763e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.665783166284056e-15
+  },
+  {
+   "layer": 2,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.835246417964828e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.744716841983773e-15
+  },
+  {
+   "layer": 2,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.390003206661459e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0404386731343305e-15
+  },
+  {
+   "layer": 2,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.454206655742379e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.753359842748231e-15
+  },
+  {
+   "layer": 2,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.6614437259624806e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.5287801914344924e-15
+  },
+  {
+   "layer": 2,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.544340040864941e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.573627294425231e-15
+  },
+  {
+   "layer": 2,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.9920057782329556e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.781877202123339e-15
+  },
+  {
+   "layer": 3,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.510344857905238e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.8087210797260695e-15
+  },
+  {
+   "layer": 3,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.6972130059840884e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.3367278854711966e-15
+  },
+  {
+   "layer": 3,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.305670633549536e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.892788089702137e-15
+  },
+  {
+   "layer": 3,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.50208406207678e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.738775866085512e-15
+  },
+  {
+   "layer": 3,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.487718719303149e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.421976940827048e-15
+  },
+  {
+   "layer": 3,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.580210278665661e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.520991961157519e-15
+  },
+  {
+   "layer": 3,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.7591600298973245e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.566244661802557e-15
+  },
+  {
+   "layer": 4,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.369114710079172e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.6499480272439484e-15
+  },
+  {
+   "layer": 4,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.843657821006857e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.196326014500473e-15
+  },
+  {
+   "layer": 4,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.992761538874055e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0137600378035094e-15
+  },
+  {
+   "layer": 4,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.29619833149894e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.816159367473594e-15
+  },
+  {
+   "layer": 4,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.59168062836206e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.739595102717526e-15
+  },
+  {
+   "layer": 4,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.727994373133881e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.5588490683637326e-15
+  },
+  {
+   "layer": 4,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.4615430753575814e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.60320433254106e-15
+  },
+  {
+   "layer": 5,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.43109055030933e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.6900330687129616e-15
+  },
+  {
+   "layer": 5,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.040194154243753e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.044633742804801e-15
+  },
+  {
+   "layer": 5,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.001899064062278e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.1772733215272996e-15
+  },
+  {
+   "layer": 5,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.160788733233599e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.73771060915377e-15
+  },
+  {
+   "layer": 5,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.3916870207464545e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.535013491166453e-15
+  },
+  {
+   "layer": 5,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.366226022876171e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.6621700861765834e-15
+  },
+  {
+   "layer": 5,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.434947445376631e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.534254488277347e-15
+  },
+  {
+   "layer": 6,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.2392031014544814e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.606017809216905e-15
+  },
+  {
+   "layer": 6,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.74541272584636e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.4710206987066594e-15
+  },
+  {
+   "layer": 6,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.955794359627202e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0564606003079163e-15
+  },
+  {
+   "layer": 6,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.550299876993978e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.783768259088218e-15
+  },
+  {
+   "layer": 6,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.66461164728292e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.549315300907932e-15
+  },
+  {
+   "layer": 6,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.342450206652132e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.45136778663418e-15
+  },
+  {
+   "layer": 6,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.353947830557744e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.627779489968757e-15
+  },
+  {
+   "layer": 7,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.218594820824014e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.734635241393109e-15
+  },
+  {
+   "layer": 7,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.908470021289164e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.322372376192098e-15
+  },
+  {
+   "layer": 7,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.937272396813832e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.9624831131714344e-15
+  },
+  {
+   "layer": 7,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.066823563355421e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.6798741460969715e-15
+  },
+  {
+   "layer": 7,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.778693182334082e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.588017986541794e-15
+  },
+  {
+   "layer": 7,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.515592071484912e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.5320094966376825e-15
+  },
+  {
+   "layer": 7,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.448123224777125e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.678956928612933e-15
+  },
+  {
+   "layer": 8,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.544241837791022e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.75123435678962e-15
+  },
+  {
+   "layer": 8,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.896140778676949e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.754805113013174e-15
+  },
+  {
+   "layer": 8,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.830382888573526e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.115734154327051e-15
+  },
+  {
+   "layer": 8,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.137266969192702e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.740090426147093e-15
+  },
+  {
+   "layer": 8,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.363307400454155e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.581126566365506e-15
+  },
+  {
+   "layer": 8,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.677025758499634e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.585849570953739e-15
+  },
+  {
+   "layer": 8,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.4432326048719705e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.5661921129020715e-15
+  },
+  {
+   "layer": 9,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.194525483357061e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.668717536624195e-15
+  },
+  {
+   "layer": 9,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.9710105559159075e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.1771568791207198e-15
+  },
+  {
+   "layer": 9,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.683066758971523e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.137639118939523e-15
+  },
+  {
+   "layer": 9,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.4858537460936005e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.66738453716282e-15
+  },
+  {
+   "layer": 9,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.696017765311358e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.603715509221022e-15
+  },
+  {
+   "layer": 9,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.450542817746763e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.560116844510216e-15
+  },
+  {
+   "layer": 9,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.470107980376627e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.523923525816374e-15
+  },
+  {
+   "layer": 10,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.5650481706600745e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.8067289737863024e-15
+  },
+  {
+   "layer": 10,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.201587388178589e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.132420792491496e-15
+  },
+  {
+   "layer": 10,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.943882057128214e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.05030648885265e-15
+  },
+  {
+   "layer": 10,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.159158315009113e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.76253719340569e-15
+  },
+  {
+   "layer": 10,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.428340677266905e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.524432172539011e-15
+  },
+  {
+   "layer": 10,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.3764425858127655e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.5503727010953146e-15
+  },
+  {
+   "layer": 10,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.323093107443107e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.596011297162534e-15
+  },
+  {
+   "layer": 11,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.311594787078605e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.808942948123314e-15
+  },
+  {
+   "layer": 11,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.505748581132067e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.2039932476792994e-15
+  },
+  {
+   "layer": 11,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.921967603633844e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.1669502024017145e-15
+  },
+  {
+   "layer": 11,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.8695330864540374e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.699631136761835e-15
+  },
+  {
+   "layer": 11,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.496745949727351e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.440107087186275e-15
+  },
+  {
+   "layer": 11,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.628994361648217e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.652858637700517e-15
+  },
+  {
+   "layer": 11,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.319830322157173e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.707085733044718e-15
+  },
+  {
+   "layer": 12,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.276881115261698e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.625589069883166e-15
+  },
+  {
+   "layer": 12,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.812948996499854e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.029353460930934e-15
+  },
+  {
+   "layer": 12,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.794024284161802e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.2931062858492816e-15
+  },
+  {
+   "layer": 12,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.819458136460665e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.6750555921839916e-15
+  },
+  {
+   "layer": 12,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.3392735695555185e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.506846354164932e-15
+  },
+  {
+   "layer": 12,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.593843195767169e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.551889811817707e-15
+  },
+  {
+   "layer": 12,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.939824151127722e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.483217561916594e-15
+  },
+  {
+   "layer": 13,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.392359048316662e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.532415737592635e-15
+  },
+  {
+   "layer": 13,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.890359635150921e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.3045110209422095e-15
+  },
+  {
+   "layer": 13,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.741823977268563e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0872855455849014e-15
+  },
+  {
+   "layer": 13,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.415935118126501e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.746783669246963e-15
+  },
+  {
+   "layer": 13,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.407498507681222e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.450936123425304e-15
+  },
+  {
+   "layer": 13,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.797739463312968e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.515697863118894e-15
+  },
+  {
+   "layer": 13,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.456600093097314e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.471746870687354e-15
+  },
+  {
+   "layer": 14,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.861904427041311e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.800161004198432e-15
+  },
+  {
+   "layer": 14,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.736895544251007e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.882339315546899e-15
+  },
+  {
+   "layer": 14,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.10570140696373e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.1186857122728264e-15
+  },
+  {
+   "layer": 14,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.366292188666333e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.7729687379163214e-15
+  },
+  {
+   "layer": 14,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.540515846034063e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.365192646940263e-15
+  },
+  {
+   "layer": 14,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.527194150931491e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.550081650396575e-15
+  },
+  {
+   "layer": 14,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.3522597210219724e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.676232404748376e-15
+  },
+  {
+   "layer": 15,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.6843436755338195e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.7330740604295795e-15
+  },
+  {
+   "layer": 15,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.9387952933041085e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.425664703385753e-15
+  },
+  {
+   "layer": 15,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.332135436427149e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.119521724649978e-15
+  },
+  {
+   "layer": 15,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.332131221254824e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.742172068097064e-15
+  },
+  {
+   "layer": 15,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.494935027586975e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.337978978522387e-15
+  },
+  {
+   "layer": 15,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.7255114588363e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.4908740114718105e-15
+  },
+  {
+   "layer": 15,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.364364985552945e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.482793193785725e-15
+  },
+  {
+   "layer": 16,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.290624916550833e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.651003875004506e-15
+  },
+  {
+   "layer": 16,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.07659627021878e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.4009465763317684e-15
+  },
+  {
+   "layer": 16,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.045847884134382e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.2708644971013918e-15
+  },
+  {
+   "layer": 16,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.9043649642927844e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.80333440730359e-15
+  },
+  {
+   "layer": 16,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.431421659965284e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.436862912455229e-15
+  },
+  {
+   "layer": 16,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.444705406086038e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.486048022128454e-15
+  },
+  {
+   "layer": 16,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.460542309619676e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.478851582997936e-15
+  },
+  {
+   "layer": 17,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.510022420029866e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.4556761000388046e-15
+  },
+  {
+   "layer": 17,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.139030714006083e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.4600758666247067e-15
+  },
+  {
+   "layer": 17,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.580027933481566e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0125176258272365e-15
+  },
+  {
+   "layer": 17,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.459590521220928e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.596452915457558e-15
+  },
+  {
+   "layer": 17,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.447836884516133e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.480564133463001e-15
+  },
+  {
+   "layer": 17,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.40995100659596e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.518425998220749e-15
+  },
+  {
+   "layer": 17,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.3848532378118625e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.552578886537022e-15
+  },
+  {
+   "layer": 18,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.293795411777323e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.700493499148709e-15
+  },
+  {
+   "layer": 18,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.880965168471521e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.818288229723859e-15
+  },
+  {
+   "layer": 18,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.111265455688534e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.1202307065185636e-15
+  },
+  {
+   "layer": 18,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.885907683533175e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.647156154299143e-15
+  },
+  {
+   "layer": 18,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.442785096093065e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.508641950820904e-15
+  },
+  {
+   "layer": 18,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.539117575770285e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.5955581564449546e-15
+  },
+  {
+   "layer": 18,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.48021824857695e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.436709214446501e-15
+  },
+  {
+   "layer": 19,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.496974270643978e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.522213058239973e-15
+  },
+  {
+   "layer": 19,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.86341866300318e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.897618966176225e-15
+  },
+  {
+   "layer": 19,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.163704712890358e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0800746745039654e-15
+  },
+  {
+   "layer": 19,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.4431341371699064e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.702731649687801e-15
+  },
+  {
+   "layer": 19,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.451842453639097e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.4395284234295484e-15
+  },
+  {
+   "layer": 19,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.759788931509937e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.473645591153878e-15
+  },
+  {
+   "layer": 19,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.401910235714856e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.508785323957171e-15
+  },
+  {
+   "layer": 20,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.5452046818300695e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.4322168931283097e-15
+  },
+  {
+   "layer": 20,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.741903158200421e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.928748110319562e-15
+  },
+  {
+   "layer": 20,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.3717260150577135e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.9538537759156594e-15
+  },
+  {
+   "layer": 20,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.731252540871509e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.592921652612063e-15
+  },
+  {
+   "layer": 20,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.7042111147848e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.374236707765192e-15
+  },
+  {
+   "layer": 20,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.499308015472851e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.427407116012012e-15
+  },
+  {
+   "layer": 20,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.5387467107831016e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.478752733561013e-15
+  },
+  {
+   "layer": 21,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.301049530552521e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.4921747235319465e-15
+  },
+  {
+   "layer": 21,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.7109008288798485e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.971289819327075e-15
+  },
+  {
+   "layer": 21,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.3700668637571735e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0282113107144296e-15
+  },
+  {
+   "layer": 21,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.577627911804875e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.704284065565864e-15
+  },
+  {
+   "layer": 21,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.42674953644059e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.389929814486036e-15
+  },
+  {
+   "layer": 21,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.412205952348815e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.506501846115382e-15
+  },
+  {
+   "layer": 21,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.399132553448468e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.511879865088236e-15
+  },
+  {
+   "layer": 22,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.4433137143629295e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.67507571471992e-15
+  },
+  {
+   "layer": 22,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.6365439301159284e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.273889610574373e-15
+  },
+  {
+   "layer": 22,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.814293346341848e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.17845386295473e-15
+  },
+  {
+   "layer": 22,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.938789315123268e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.613592798547635e-15
+  },
+  {
+   "layer": 22,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.624713363797009e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.434788238790288e-15
+  },
+  {
+   "layer": 22,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.6458428126880646e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.553167636636157e-15
+  },
+  {
+   "layer": 22,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.485968113625315e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.473788262703145e-15
+  },
+  {
+   "layer": 23,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.883009956241294e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.4861040441126885e-15
+  },
+  {
+   "layer": 23,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.434108754494949e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.935286792051657e-15
+  },
+  {
+   "layer": 23,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.9681932364603856e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.1300284209490316e-15
+  },
+  {
+   "layer": 23,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.543426128313356e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.6425328017496145e-15
+  },
+  {
+   "layer": 23,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.6029891578152214e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.414548510916116e-15
+  },
+  {
+   "layer": 23,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.674811096388947e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.499908005518182e-15
+  },
+  {
+   "layer": 23,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.469069673721378e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.601758279365302e-15
+  },
+  {
+   "layer": 24,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.6587001594481095e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.277202098778907e-15
+  },
+  {
+   "layer": 24,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.000451150962866e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.9185809969134054e-15
+  },
+  {
+   "layer": 24,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.181485479088198e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.3119934113266485e-15
+  },
+  {
+   "layer": 24,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.720590101405102e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.352831700408179e-15
+  },
+  {
+   "layer": 24,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.552963558509662e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.3748692047399506e-15
+  },
+  {
+   "layer": 24,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.415061478081448e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.462003803094298e-15
+  },
+  {
+   "layer": 24,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.427707420699504e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.527917909857438e-15
+  },
+  {
+   "layer": 25,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.428845568990007e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.596093717868334e-15
+  },
+  {
+   "layer": 25,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.867851069186625e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0032188335439203e-15
+  },
+  {
+   "layer": 25,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.036942711501621e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0383305317576504e-15
+  },
+  {
+   "layer": 25,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.29709657207527e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.798404093920118e-15
+  },
+  {
+   "layer": 25,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.292668266847153e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.453072007130029e-15
+  },
+  {
+   "layer": 25,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.639011099971295e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.531052066017587e-15
+  },
+  {
+   "layer": 25,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.768243035414869e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.631721998139487e-15
+  },
+  {
+   "layer": 26,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.4642527515657605e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.5052026494417335e-15
+  },
+  {
+   "layer": 26,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.670880584789814e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.3327000651476817e-15
+  },
+  {
+   "layer": 26,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.254294963625155e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0279200879312703e-15
+  },
+  {
+   "layer": 26,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.5782832934013956e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.81040759738902e-15
+  },
+  {
+   "layer": 26,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.5644118546940944e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.4815701909643595e-15
+  },
+  {
+   "layer": 26,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.3529087180561725e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.5158369961188345e-15
+  },
+  {
+   "layer": 26,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.5748951273156e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.505353655377153e-15
+  },
+  {
+   "layer": 27,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.384923114839338e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.4646950859689714e-15
+  },
+  {
+   "layer": 27,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.6170198151952105e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.1212907936258096e-15
+  },
+  {
+   "layer": 27,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.75477994104189e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.954515756740335e-15
+  },
+  {
+   "layer": 27,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.725196508454441e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.9577812713738785e-15
+  },
+  {
+   "layer": 27,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.663063561856194e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.506820114692058e-15
+  },
+  {
+   "layer": 27,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.3015423362287496e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.523465098241214e-15
+  },
+  {
+   "layer": 27,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.5971979456420364e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.5760896268418536e-15
+  },
+  {
+   "layer": 28,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.3617331721369176e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.4144863963811016e-15
+  },
+  {
+   "layer": 28,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.044200799204928e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.1065502878140403e-15
+  },
+  {
+   "layer": 28,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.649078024240817e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.0367477050279055e-15
+  },
+  {
+   "layer": 28,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.371637862557504e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.7711909930531294e-15
+  },
+  {
+   "layer": 28,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.4955326520738695e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.630891424693875e-15
+  },
+  {
+   "layer": 28,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.73417468355069e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.493686644890994e-15
+  },
+  {
+   "layer": 28,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.686709548803657e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.5041406334014e-15
+  },
+  {
+   "layer": 29,
+   "role": "q_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.3453211091132225e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.574323392803911e-15
+  },
+  {
+   "layer": 29,
+   "role": "k_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.7623406659593095e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 2.9137508113778386e-15
+  },
+  {
+   "layer": 29,
+   "role": "v_proj",
+   "site_out": [
+    3,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 3.6653569746960454e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.066908289093969e-15
+  },
+  {
+   "layer": 29,
+   "role": "o_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 4.644249467321088e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 3.762953459611577e-15
+  },
+  {
+   "layer": 29,
+   "role": "gate_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.359003793003076e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.548234980200099e-15
+  },
+  {
+   "layer": 29,
+   "role": "up_proj",
+   "site_out": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "site_in": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "mpo_err_full": 5.554933825878478e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.509264522977219e-15
+  },
+  {
+   "layer": 29,
+   "role": "down_proj",
+   "site_out": [
+    9,
+    4,
+    4,
+    4
+   ],
+   "site_in": [
+    6,
+    4,
+    8,
+    8
+   ],
+   "mpo_err_full": 5.295522637696289e-15,
+   "mpo_monotone": true,
+   "svd_err_full": 4.504460537274473e-15
+  }
+ ]
+}
