@@ -1,4 +1,6 @@
-# Measuring the Entanglement of a Language Model, and Compressing With It
+# Compressing a Language Model with Quantum-Style Rotations
+
+Original project title: *Measuring the Entanglement of a Language Model, and Compressing With It*.
 
 CS 810 final research project (quantum computing course), Stevens Institute of Technology, Fall 2026.
 Author: Fan Xu
@@ -10,7 +12,100 @@ beat ordinary truncated SVD when both store the same number of parameters?
 **Setup.** SmolLM2-135M, pretrained weights only. No training, no fine-tuning, no quantum hardware.
 Every experiment is linear algebra on the 210 linear weight matrices and runs on a laptop (Apple M4, 16 GB) in about an hour.
 
-## Short answer
+## Main result: rotation gates around an MPO
+
+This part follows Aizpurua et al. ([arXiv:2410.17397](https://arxiv.org/abs/2410.17397)), who rewrite a weight matrix as
+*quantum circuit · MPO · quantum circuit*. The circuits are rotations (orthogonal matrices). On a laptop they are
+stored as ordinary matrices; on a quantum computer they would be variational circuits (VQC).
+
+```
+input vector → [ V: rotate ] → [ small MPO ] → [ U: rotate ] → output vector
+```
+
+Two experiments, both on the original pretrained SmolLM2-135M with no training.
+
+### Experiment A: the paper's setting (gates are not counted)
+
+Full-size gates, as in the paper's largest configuration. Only the middle MPO counts as classical memory, and it is cut
+to bond dimension 1. One matrix of layer 10 is replaced at a time. Perplexity change is relative to the original model
+(17.34 on 100 WikiText-2 test windows).
+
+| Matrix | Numbers in W | Left in the middle MPO | Error, no gates | Error, with gates | Perplexity, no gates | Perplexity, with gates |
+|---|---|---|---|---|---|---|
+| q_proj | 331,776 | 129 | 100.0% | 1.6% | +6.66% | +0.03% |
+| k_proj | 110,592 | 75 | 99.9% | 3.6% | +6.62% | +0.15% |
+| v_proj | 110,592 | 75 | 99.9% | 1.4% | +6.45% | 0.00% |
+| o_proj | 331,776 | 129 | 100.0% | 1.5% | +6.47% | 0.00% |
+| gate_proj | 884,736 | 172 | 100.0% | 3.4% | +20.00% | +0.23% |
+| up_proj | 884,736 | 172 | 100.0% | 1.2% | +20.38% | +0.02% |
+| down_proj | 884,736 | 172 | 100.0% | 4.9% | +21.30% | +0.24% |
+
+Several matrices at once:
+
+| Replaced | Numbers in W | Left in the middle | Perplexity, no gates | Perplexity, with gates |
+|---|---|---|---|---|
+| All 7 matrices of layer 10 | 3,538,944 | 924 | 22.09 | 17.46 |
+| All 210 matrices | 106,168,320 | 27,720 | about 10^41 | 133.0 [120.7, 147.1] |
+
+What this shows:
+
+- The paper's effect holds on the original model. With gates, one matrix keeps 75 to 172 classical numbers and perplexity
+  changes by at most 0.24%. Without gates the same cut costs 6% to 21%. (The paper reports +0.26% vs. +9.7% for one
+  attention matrix of a compressed, retrained SmolLM2.)
+- The numbers did not disappear. For layer-10 k_proj the matrix has 110,592 numbers, the middle has 75, and the two
+  gates have 183,936 rotation angles. With free full-size rotations the construction is an SVD whose singular values are
+  replaced by a product-form fit: the rotations carry the singular vectors.
+- One matrix is nearly free; the whole model is not. Replacing all 210 matrices at once raises perplexity from
+  17.3 to 133, although the mean reconstruction error per matrix is only 2.7%.
+
+So the saving in classical memory is real only if something other than classical memory runs the gates.
+That is the role the paper proposes for a quantum computer.
+
+### Experiment B: the extension (gates are counted)
+
+No quantum computer: the gates are stored. They are smaller here (they act on the first three MPO sites) and are
+trained by gradient descent; every rotation angle is counted, d(d−1)/2 for a d × d gate. SVD, plain MPO and
+gates + MPO get the same total stored size. A sample of 14 matrices is used (all matrices of layers 10 and 20).
+
+Perplexity with all 14 sampled matrices replaced (original 17.10 on 40 test windows):
+
+| Stored size | SVD | MPO | Gates + MPO | Gates + MPO vs. SVD, log ratio [95%] |
+|---|---|---|---|---|
+| 90% | **21.14** | 23.27 | 22.17 | +0.047 [0.023, 0.067] |
+| 75% | **21.78** | 26.16 | 23.55 | +0.078 [0.064, 0.093] |
+| 50% | **23.44** | 32.53 | 27.79 | +0.170 [0.152, 0.188] |
+
+One matrix of layer 10 replaced at a time, 50% stored size (reconstruction error / perplexity; best in bold):
+
+| Matrix | SVD | MPO | Gates + MPO |
+|---|---|---|---|
+| q_proj | **0.485** / **17.21** | 0.630 / 17.45 | 0.532 / 17.38 |
+| k_proj | 0.546 / **17.17** | 0.617 / 17.48 | **0.500** / 17.24 |
+| v_proj | 0.641 / **17.35** | 0.619 / 18.08 | **0.504** / 18.00 |
+| o_proj | **0.536** / **17.22** | 0.618 / 17.33 | 0.543 / 17.25 |
+| gate_proj | 0.570 / 18.34 | 0.615 / 17.80 | **0.534** / **17.65** |
+| up_proj | 0.601 / 19.57 | 0.617 / **18.50** | **0.536** / 18.55 |
+| down_proj | 0.592 / **18.28** | 0.616 / 18.58 | **0.534** / 19.28 |
+
+What this shows:
+
+- The gates help the MPO at every size, in both error and perplexity.
+- Counted fairly, gates + MPO does not beat SVD on model quality: with the 14 matrices replaced, SVD has the lowest
+  perplexity at every size, and the gap is statistically clear.
+- Reconstruction error and perplexity disagree. Gates + MPO has the lowest error on 5 of 7 layer-10 matrices but the
+  lowest perplexity on only 2 (both MLP matrices).
+
+**Conclusion.** The sandwich is not a classical compression method. It reproduces the paper's result when the gates are
+free, and loses to SVD when they are paid for. Its value depends on running the gates somewhere cheaper than classical
+memory, which is what future quantum hardware would have to provide.
+
+Limits: one small model, no fine-tuning, 14 sampled matrices in Experiment B, 40 to 100 evaluation windows, and gates
+simulated as ordinary matrices (full-size in A, three-site in B) rather than circuits a real device could run.
+
+The rest of this README covers the earlier part of the project: measuring entanglement and using entropy to allocate a
+compression budget.
+
+## Earlier experiments: short answer
 
 | | Question | Result |
 |---|---|---|
@@ -161,8 +256,8 @@ Relative reconstruction error at 30% / 50% / 75% stored size, measured in the or
 Gates are counted as d(d−1)/2 rotation angles here. `results_v2/lean_summary.json` also has the more conservative
 count with gates stored as dense d × d matrices; under that count the two MLP matrices still beat SVD at 30% and 50%.
 
-This is the only result in the project where a quantum-style structure beats the classical baseline at equal size.
-It covers 6 matrices, measures reconstruction error only, and does not count the extra compute of applying the gates.
+On reconstruction error this is where a quantum-style structure beats the classical baseline at equal size.
+The perplexity follow-up is Experiment B above: the advantage in error does not carry over to model quality.
 
 ## Limitations
 
@@ -208,6 +303,8 @@ python lean_q3.py                  # Q3 allocation experiment
 python exp3_disentangle.py 1       # free transformations
 python exp3_disentangle.py 2       # paid disentangler
 python exp3b_disentangler_check.py
+python exp6_paper_style.py         # Experiment A: free full-size gates, bond-1 middle
+python exp5_sandwich_ppl.py        # Experiment B: counted gates vs. SVD, perplexity
 python analyze_lean.py             # tables and figures
 ```
 
@@ -224,6 +321,8 @@ code/
   lean_q3.py                   Q3
   exp3_disentangle.py          disentangling experiments
   exp3b_disentangler_check.py  reconstruction check for the paid disentangler
+  exp6_paper_style.py          Experiment A (the paper's setting)
+  exp5_sandwich_ppl.py         Experiment B (gates counted, perplexity)
   analyze_lean.py              tables and figures
   exp1_*, exp2_*, exp4_*       the original full-scale versions; not run to completion, kept for later
 results_v2/
