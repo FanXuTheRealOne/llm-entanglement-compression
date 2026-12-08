@@ -89,11 +89,11 @@ One matrix of layer 10 replaced at a time, 50% stored size (reconstruction error
 
 What this shows:
 
-- The gates help the MPO at every size, in both error and perplexity.
+- With the 14 matrices replaced, the gates improve the MPO at every size, in both mean error and perplexity.
 - Counted fairly, gates + MPO does not beat SVD on model quality: with the 14 matrices replaced, SVD has the lowest
   perplexity at every size, and the gap is statistically clear.
 - Reconstruction error and perplexity disagree. Gates + MPO has the lowest error on 5 of 7 layer-10 matrices but the
-  lowest perplexity on only 2 (both MLP matrices).
+  beats SVD on perplexity on only 2 (gate_proj and up_proj), and on down_proj it is worse than both.
 
 **Conclusion.** The sandwich is not a classical compression method. It reproduces the paper's result when the gates are
 free, and loses to SVD when they are paid for. Its value depends on running the gates somewhere cheaper than classical
